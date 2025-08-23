@@ -23,6 +23,10 @@ class Player(circleshape.CircleShape):
     
     def rotate(self, dt):
         self.rotation += constants.PLAYER_TURN_SPEED * dt
+
+    def move(self, dt):
+        forward = pygame.Vector2(0, 1).rotate(self.rotation)
+        self.position += forward * constants.PLAYER_SPEED * dt
     
     def update(self, dt):
         keys = pygame.key.get_pressed()
@@ -33,3 +37,9 @@ class Player(circleshape.CircleShape):
         if keys[pygame.K_d]:
             self.rotate(dt)
             print(f"Rotate right: {self.rotation}")
+        if keys[pygame.K_w]:
+            self.move(dt)
+            print(f"Moving: {self.position}")
+        if keys[pygame.K_s]:
+            self.move(-1*dt)
+            print(f"Moving: {self.position}")
