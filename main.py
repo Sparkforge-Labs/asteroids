@@ -13,7 +13,16 @@ def main():
     fps_clock = pygame.time.Clock()
     dt = 0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    # Establish groups for drawing/updating particular objects
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
     unit = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+    
+    # Adding objects to the relevant group
+    updatable.add(unit)
+    drawable.add(unit)
     
     # Main game loop
     while True:
@@ -21,9 +30,10 @@ def main():
             if event.type == pygame.QUIT:
                 return
         
-        unit.update(dt)
+        updatable.update(dt)
         screen.fill("black")
-        unit.draw(screen)
+        for item in drawable:
+            item.draw(screen)
         pygame.display.flip()
         dt = fps_clock.tick(60)/1000
 
