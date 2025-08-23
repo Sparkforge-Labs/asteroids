@@ -20,3 +20,16 @@ class Player(circleshape.CircleShape):
     def draw(self, screen):
         unit_points = self.triangle()
         pygame.draw.polygon(screen, "white", unit_points, 2)
+    
+    def rotate(self, dt):
+        self.rotation += constants.PLAYER_TURN_SPEED * dt
+    
+    def update(self, dt):
+        keys = pygame.key.get_pressed()
+
+        if keys[pygame.K_a]:
+            self.rotate(-1*dt)
+            print(f"Rotate left: {self.rotation}")
+        if keys[pygame.K_d]:
+            self.rotate(dt)
+            print(f"Rotate right: {self.rotation}")
