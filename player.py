@@ -7,6 +7,7 @@ class Player(circleshape.CircleShape):
     def __init__(self, x, y):
         super().__init__(x, y, constants.PLAYER_RADIUS)
         self.rotation = 0
+        self.timer = 0
     
     # in the player class
     def triangle(self):
@@ -37,19 +38,23 @@ class Player(circleshape.CircleShape):
 
     def update(self, dt):
         keys = pygame.key.get_pressed()
-
+        if self.timer > 0:
+            self.timer -= dt
         if keys[pygame.K_a]:
             self.rotate(-1*dt)
-            print(f"Rotate left: {self.rotation}")
+            #print(f"Rotate left: {self.rotation}")
         if keys[pygame.K_d]:
             self.rotate(dt)
-            print(f"Rotate right: {self.rotation}")
+            #print(f"Rotate right: {self.rotation}")
         if keys[pygame.K_w]:
             self.move(dt)
-            print(f"Moving: {self.position}")
+            #print(f"Moving: {self.position}")
         if keys[pygame.K_s]:
             self.move(-1*dt)
-            print(f"Moving: {self.position}")
+            #print(f"Moving: {self.position}")
         if keys[pygame.K_SPACE]:
-            self.shoot(dt)
-            print(f"Shooting")
+            if self.timer <= 0:
+                self.shoot(dt)
+                self.timer = constants.PLAYER_SHOOT_COOLDOWN
+            else:
+                pass
