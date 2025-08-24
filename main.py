@@ -1,4 +1,7 @@
 import pygame
+import sys
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 from player import Player
 from constants import *
 
@@ -17,12 +20,15 @@ def main():
     # Establish groups for drawing/updating particular objects
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroid_group = pygame.sprite.Group()
+
+    # Adding objects to the relevant group
+    Player.containers = (updatable, drawable)
+    Asteroid.containers = (updatable, drawable, asteroid_group)
+    AsteroidField.containers = (updatable)
 
     unit = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
-    
-    # Adding objects to the relevant group
-    updatable.add(unit)
-    drawable.add(unit)
+    field = AsteroidField()
     
     # Main game loop
     while True:
@@ -32,6 +38,11 @@ def main():
         
         updatable.update(dt)
         screen.fill("black")
+        for item in asteroid_group:
+            if item.collision_detection(unit) == True:
+                print("Game over!")
+                pygame.quit()
+                sys.exit()
         for item in drawable:
             item.draw(screen)
         pygame.display.flip()
